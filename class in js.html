@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Method and Inheritance</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container{
+            background: white;
+            width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            color: #333;
+        }
+
+        button{
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover{
+            background-color: #45a049;
+        }
+
+        #output{
+            margin-top: 20px;
+            text-align: left;
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>JS Class Inheritance Project</h1>
+
+        <button onclick="showDetails()">Show Details</button>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+
+        // Parent Class
+        class Person {
+
+            constructor(name, age){
+                this.name = name;
+                this.age = age;
+            }
+
+            // Method
+            displayPerson(){
+                return `Name: ${this.name} <br> Age: ${this.age}`;
+            }
+
+            // Static Method
+            static company(){
+                return "Company: OpenAI Technologies";
+            }
+        }
+
+        // Child Class inheriting Parent Class
+        class Student extends Person {
+
+            constructor(name, age, course){
+                super(name, age); // Access parent constructor
+                this.course = course;
+            }
+
+            // Child Method
+            displayStudent(){
+                return `
+                    ${this.displayPerson()} <br>
+                    Course: ${this.course}
+                `;
+            }
+        }
+
+        // Function to display output
+        function showDetails(){
+
+            // Creating object of child class
+            let student1 = new Student("Aarav", 16, "JavaScript");
+
+            // Accessing static method using class name
+            let companyName = Person.company();
+
+            document.getElementById("output").innerHTML = `
+                <h3>Student Details</h3>
+                ${student1.displayStudent()}
+                <br><br>
+                <b>${companyName}</b>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
